@@ -171,6 +171,9 @@ static struct keys {
 	{ "redwood", "the PMK8350's power-on block", 0x013, 0x09, 0x09, 0x80, 0x40, "GPIO6 of the PM7325", 0x18d },
 	/* Galaxy S20+ 5G: PM8150 (slave 0) power-on@800, pon-type 0 and 1; volume up is GPIO3 of the PM8150L (slave 4) */
 	{ "y2q", "the PM8150's power-on block", 0x008, 0x04, 0x05, 0x01, 0x02, "GPIO3 of the PM8150L", 0x4c2 },
+	/* Galaxy S20 FE 5G (r8q): the same SM8250 PMICs (PM8150 / PM8150L) and the same two keys as the y2q.
+	 * TODO: confirm against the phone with buttons=1 (docs/PORTING.md "buttons"). */
+	{ "r8q", "the PM8150's power-on block", 0x008, 0x04, 0x05, 0x01, 0x02, "GPIO3 of the PM8150L", 0x4c2 },
 }, *keys = &keys_table[0];
 
 static void

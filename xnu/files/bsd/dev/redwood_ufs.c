@@ -92,6 +92,9 @@ ufs_darwin_place(void)
 		/* Galaxy S20 Ultra: sda38, 128 GiB made out of userdata's end (tools/userdata-carve.py) */
 		ufs_darwin_first = 28904448ULL;
 		ufs_darwin_blocks = 33554427ULL;
+	} else if (redwood_platform_exact("r8q")) {
+		/* Galaxy S20 FE 5G: none yet -- the r8q's own darwin is not carved, so first/blocks stay 0 and a
+		 * write is refused rather than aimed at the y2q's LBAs on another phone's UFS. */
 	} else if (redwood_platform_is("y2q")) {
 		ufs_darwin_first = 28904192ULL;
 		ufs_darwin_blocks = 33554683ULL;

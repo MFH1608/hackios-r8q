@@ -27,8 +27,8 @@ device)
 esac
 model=$(sh 'getprop ro.product.device; getprop ro.product.vendor.device' | tr -d '\r' | grep -m1 . || true)
 case "$model" in
-y2q*|z3q*|b0q*|"") ;;
-*) echo "y2q-firmware: this is a $model, not a y2q/z3q" >&2; exit 1 ;;
+y2q*|z3q*|r8q*|b0q*|"") ;;
+*) echo "y2q-firmware: this is a $model, not a y2q/z3q/r8q" >&2; exit 1 ;;
 esac
 
 # pull <dir> <phone path>: by way of cat, which works the same under su

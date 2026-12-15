@@ -227,14 +227,16 @@ redwood_platform_exact(const char *name)
 }
 
 /*
- * The Galaxy S20 Ultra (z3q, SM-G988N) is the y2q's twin as far as these drivers go (the same SM8250, the same
- * peripheral addresses, sec_ts, MAX77705, the same framebuffer window; checked against both device trees), so
- * "is it a y2q" is also true on a z3q. A driver that must tell them apart asks redwood_platform_exact.
+ * The Galaxy S20 Ultra (z3q, SM-G988N) and the Galaxy S20 FE 5G (r8q, SM-G781B) are the y2q's twins as far as
+ * these drivers go (the same SM8250, the same peripheral addresses, sec_ts, MAX77705, the same framebuffer window;
+ * checked against the y2q's, z3q's and r8q's device trees), so "is it a y2q" is also true on a z3q or an r8q. A
+ * driver that must tell them apart asks redwood_platform_exact.
  */
 bool
 redwood_platform_is(const char *name)
 {
-	return redwood_platform_exact(name) || (strcmp(name, "y2q") == 0 && redwood_platform_exact("z3q"));
+	return redwood_platform_exact(name) ||
+	    (strcmp(name, "y2q") == 0 && (redwood_platform_exact("z3q") || redwood_platform_exact("r8q")));
 }
 
 void
